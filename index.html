@@ -1,0 +1,753 @@
+<title>NC Triad NSBE Jr.</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout concept: an engineering drawing sheet. A navy title-block hero with a drafting grid and a triangle sketch of the Triad's three cities, then plain drawing-sheet sections with ruled, labelled rows. */
+:root {
+  --bg: #edf0f5;
+  --panel: #ffffff;
+  --fg: #0c1a30;
+  --muted: #4a5870;
+  --line: #c5cedc;
+  --band: #0b1b33;
+  --band-fg: #edf0f5;
+  --band-muted: #9fb0cb;
+  --grid: rgba(237, 240, 245, 0.07);
+  --accent: #e8a100;
+  --accent-ink: #1a1200;
+  --link: #0a4fb0;
+
+  --font-display: "Archivo", Impact, "Arial Narrow", sans-serif;
+  --font-body: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0a1424; --panel: #101d33; --fg: #e6ebf3; --muted: #9aa8bf; --line: #26354f;
+    --band: #060d19; --band-fg: #e6ebf3; --band-muted: #8d9db8; --grid: rgba(230, 235, 243, 0.06);
+    --accent: #f2b01e; --accent-ink: #1a1200; --link: #7fb2ff;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0a1424; --panel: #101d33; --fg: #e6ebf3; --muted: #9aa8bf; --line: #26354f;
+  --band: #060d19; --band-fg: #e6ebf3; --band-muted: #8d9db8; --grid: rgba(230, 235, 243, 0.06);
+  --accent: #f2b01e; --accent-ink: #1a1200; --link: #7fb2ff;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+a { color: var(--link); text-underline-offset: 3px; }
+a:focus-visible, .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.02; }
+p { margin: 0; }
+
+.wrap {
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* top bar */
+.topbar { background: var(--band); color: var(--band-fg); border-bottom: 1px solid var(--grid); }
+.topbar .wrap { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; align-items: center; justify-content: space-between; padding-block: 0.9rem; }
+.topbar nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+.topbar a { color: var(--band-fg); text-decoration: none; }
+.topbar a:hover { color: var(--accent); }
+.brandmark { font-family: var(--font-display); font-stretch: 75%; font-weight: 800; font-size: 1.1rem; letter-spacing: 0.02em; }
+.brandmark span { color: var(--accent); }
+
+/* hero */
+.hero {
+  background-color: var(--band);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+  color: var(--band-fg);
+}
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 2.5rem 3rem; padding-block: 3.5rem 4rem; align-items: start; }
+.eyebrow { color: var(--accent); margin-bottom: 1.25rem; }
+.hero h1 {
+  font-stretch: 68%;
+  font-weight: 850;
+  font-size: clamp(3.2rem, 11vw, 7.2rem);
+  text-transform: uppercase;
+  letter-spacing: -0.005em;
+}
+.hero h1 em { font-style: normal; color: var(--accent); }
+.lede { margin-top: 1.5rem; font-size: 1.15rem; max-width: 34em; color: var(--band-fg); }
+.cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+.btn {
+  display: inline-block;
+  padding: 0.8rem 1.25rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 2px solid var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+  transition: transform 0.15s ease;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn.ghost { background: transparent; color: var(--band-fg); }
+
+/* title block */
+.titleblock { border: 1px solid var(--band-muted); background: rgba(0, 0, 0, 0.18); }
+.titleblock svg { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--band-muted); }
+.tb-row { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); border-bottom: 1px solid var(--grid); }
+.tb-row:last-child { border-bottom: 0; }
+.tb-row dt, .tb-row dd { margin: 0; padding: 0.6rem 0.9rem; }
+.tb-row dt { color: var(--band-muted); border-right: 1px solid var(--grid); display: flex; align-items: center; }
+.tb-row dd { font-weight: 500; }
+.tb-list { margin: 0; }
+.node { fill: var(--accent); }
+.edge { stroke: var(--accent); stroke-width: 2; fill: none; stroke-dasharray: 6 5; }
+.tick { stroke: var(--band-muted); stroke-width: 1; }
+.lbl { fill: var(--band-fg); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; }
+.lbl-sub { fill: var(--band-muted); font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.08em; }
+
+/* sections */
+section { padding-block: 4.5rem; }
+.sec-head { display: grid; grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); gap: 1rem 3rem; margin-bottom: 2.5rem; align-items: start; }
+.sec-label { color: var(--muted); border-top: 3px solid var(--accent); padding-top: 0.6rem; }
+.sec-head h2 { font-stretch: 75%; font-weight: 800; font-size: clamp(2rem, 5vw, 3.2rem); text-transform: uppercase; max-width: 16em; }
+
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 3rem; }
+.statement { border-top: 1px solid var(--line); padding-top: 1rem; }
+.statement h3 { font-stretch: 80%; font-weight: 750; font-size: 1.4rem; text-transform: uppercase; margin-bottom: 0.6rem; }
+.statement p { color: var(--muted); max-width: 34em; }
+.facts { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+.facts div { display: flex; flex-direction: column; }
+.facts b { font-family: var(--font-display); font-stretch: 75%; font-weight: 800; font-size: 2rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.facts span { color: var(--muted); }
+
+/* programs ruled list */
+.rows { border-top: 2px solid var(--fg); }
+.row { display: grid; grid-template-columns: 11rem minmax(0, 1fr) minmax(0, 11rem); gap: 0.5rem 2rem; padding-block: 1.25rem; border-bottom: 1px solid var(--line); align-items: baseline; }
+.row h3 { font-stretch: 80%; font-weight: 750; font-size: 1.25rem; text-transform: uppercase; }
+.row p { color: var(--muted); max-width: 40em; }
+.row .tag { color: var(--muted); text-align: right; }
+
+/* recent events */
+.event { border-top: 2px solid var(--fg); padding-block: 2rem 3.5rem; display: grid; gap: 2rem; }
+.ev-head { display: grid; grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); gap: 1.25rem 3rem; align-items: start; }
+.ev-date { display: flex; align-items: flex-end; gap: 0.75rem; }
+.ev-date b { font-family: var(--font-display); font-stretch: 68%; font-weight: 850; font-size: 5rem; line-height: 0.85; font-variant-numeric: tabular-nums; }
+.ev-date span { display: flex; flex-direction: column; color: var(--muted); padding-bottom: 0.2rem; }
+.past { display: inline-block; margin-bottom: 0.75rem; padding: 0.15rem 0.55rem; border: 1px solid var(--line); color: var(--muted); }
+.ev-title h3 { font-stretch: 75%; font-weight: 800; font-size: clamp(1.7rem, 4vw, 2.6rem); text-transform: uppercase; }
+.ev-desc { margin-top: 0.75rem; color: var(--muted); max-width: 40em; }
+.ev-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem 2rem; margin: 1.5rem 0 0; padding-top: 1rem; border-top: 1px solid var(--line); }
+.ev-facts dt { color: var(--muted); margin-bottom: 0.2rem; }
+.ev-facts dd { margin: 0; font-weight: 500; }
+.ev-media { display: flex; gap: 1rem; align-items: flex-start; }
+.ev-media figure { margin: 0; flex: var(--ar) 1 0%; min-width: 0; }
+.zoom { display: block; width: 100%; padding: 0; border: 1px solid var(--line); background: var(--panel); cursor: zoom-in; }
+.zoom:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.zoom img { display: block; width: 100%; height: auto; }
+.ev-media figcaption { margin-top: 0.5rem; color: var(--muted); font-size: 0.875rem; }
+dialog#viewer { border: 1px solid var(--line); background: var(--panel); color: var(--fg); padding: 1rem; max-width: min(96vw, 920px); max-height: 96vh; }
+dialog#viewer::backdrop { background: rgba(5, 10, 20, 0.82); }
+dialog#viewer img { display: block; width: auto; height: auto; max-width: 100%; max-height: 74vh; margin-inline: auto; }
+.viewer-bar { display: flex; gap: 1rem; align-items: flex-start; justify-content: space-between; margin-top: 0.75rem; }
+.viewer-bar p { color: var(--muted); font-size: 0.9rem; }
+.viewer-bar button { flex: none; padding: 0.4rem 0.9rem; font: inherit; font-weight: 600; background: var(--accent); color: var(--accent-ink); border: 2px solid var(--accent); cursor: pointer; }
+.viewer-bar button:focus-visible { outline: 3px solid var(--fg); outline-offset: 2px; }
+@media (max-width: 860px) {
+  .ev-head { grid-template-columns: minmax(0, 1fr); }
+  .ev-date b { font-size: 4rem; }
+}
+@media (max-width: 640px) {
+  .ev-media { flex-direction: column; }
+  .ev-media figure { flex: none; width: 100%; }
+}
+
+/* members */
+.member { display: grid; grid-template-columns: minmax(0, 18rem) minmax(0, 1fr); gap: 2rem 3rem; align-items: start; }
+.m-photo { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border: 1px solid var(--line); background: var(--panel); }
+.m-role { display: inline-block; padding: 0.15rem 0.6rem; margin-bottom: 0.75rem; background: var(--accent); color: var(--accent-ink); }
+.m-body h3 { font-stretch: 75%; font-weight: 800; font-size: clamp(2rem, 5vw, 3.2rem); text-transform: uppercase; }
+.m-about { display: grid; gap: 1rem; margin-top: 1.75rem; max-width: 40em; }
+@media (max-width: 700px) {
+  .member { grid-template-columns: minmax(0, 1fr); }
+  .m-photo { max-width: 18rem; }
+}
+
+/* galleries */
+.carousel { --fh: clamp(300px, 58vh, 600px); min-width: 0; }
+.car-view { position: relative; }
+.car-slides { display: grid; }
+.car-slide { grid-area: 1 / 1; margin: 0; min-width: 0; visibility: hidden; opacity: 0; transition: opacity 0.3s ease, visibility 0s linear 0.3s; }
+.car-slide.is-active { visibility: visible; opacity: 1; transition: opacity 0.3s ease; }
+.car-slide .zoom { height: var(--fh); background: var(--band); border-color: var(--band); }
+.car-slide .zoom img { width: 100%; height: 100%; object-fit: contain; }
+.car-slide figcaption { margin-top: 0.5rem; color: var(--muted); font-size: 0.9rem; }
+.car-btn { position: absolute; top: calc(var(--fh) / 2); transform: translateY(-50%); z-index: 2; width: 2.75rem; height: 2.75rem; display: grid; place-items: center; font: inherit; font-size: 1.25rem; font-weight: 700; border: 2px solid var(--accent); background: var(--accent); color: var(--accent-ink); cursor: pointer; }
+.car-prev { left: 0.6rem; }
+.car-next { right: 0.6rem; }
+.car-btn:hover { filter: brightness(1.08); }
+.car-btn:focus-visible { outline: 3px solid var(--fg); outline-offset: 2px; }
+.car-count { position: absolute; top: 0.6rem; right: 0.6rem; z-index: 2; padding: 0.2rem 0.6rem; background: var(--band); color: var(--band-fg); pointer-events: none; font-variant-numeric: tabular-nums; }
+.car-thumbs { display: flex; gap: 0.5rem; margin-top: 0.9rem; overflow-x: auto; padding-bottom: 0.35rem; }
+.thumb { flex: none; width: 5rem; height: 3.75rem; padding: 0; border: 2px solid var(--line); background: var(--panel); color: var(--fg); cursor: pointer; opacity: 0.75; font: inherit; }
+.thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.thumb:hover { opacity: 1; }
+.thumb[aria-current="true"] { border-color: var(--accent); opacity: 1; }
+.thumb:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+.car-people { border-top: 2px solid var(--fg); padding-top: 1.25rem; }
+.car-people .car-top { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: center; justify-content: space-between; margin-bottom: 1.75rem; }
+.car-people .car-thumbs { margin: 0; padding: 0; overflow: visible; flex-wrap: wrap; }
+.car-people .thumb { display: flex; align-items: center; gap: 0.65rem; width: auto; height: auto; padding: 0.35rem 0.9rem 0.35rem 0.35rem; text-align: left; }
+.car-people .thumb img { width: 2.75rem; height: 2.75rem; flex: none; object-position: top; }
+.t-name { display: block; font-weight: 600; line-height: 1.2; }
+.t-sub { display: block; color: var(--muted); font-size: 0.78rem; line-height: 1.2; }
+.car-nav { display: flex; align-items: center; gap: 0.6rem; }
+.car-nav .car-btn { position: static; transform: none; width: 2.5rem; height: 2.5rem; }
+.car-people .car-count { position: static; background: none; color: var(--muted); padding: 0; min-width: 3rem; text-align: center; }
+@media (max-width: 640px) {
+  .carousel { --fh: clamp(260px, 85vw, 440px); }
+}
+
+/* join band */
+.join { background: var(--panel); border-block: 1px solid var(--line); }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; counter-reset: s; }
+.steps li { counter-increment: s; border-top: 1px solid var(--line); padding-top: 1rem; }
+.steps li::before { content: "Step " counter(s); display: block; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem; }
+.steps h3 { font-stretch: 80%; font-weight: 750; font-size: 1.3rem; text-transform: uppercase; margin-bottom: 0.5rem; }
+.steps p { color: var(--muted); }
+.note { margin-top: 2rem; padding: 1rem 1.25rem; border-left: 4px solid var(--accent); background: var(--bg); max-width: 46em; }
+
+/* chapter details */
+.details { width: 100%; border-collapse: collapse; }
+.details th, .details td { text-align: left; padding: 0.9rem 1rem 0.9rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.details th { width: 12rem; font-weight: 400; color: var(--muted); }
+.tbc { display: inline-block; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.15rem 0.55rem; border: 1px dashed var(--muted); color: var(--muted); }
+.table-scroll { overflow-x: auto; }
+
+/* get involved */
+.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; }
+.card { border: 1px solid var(--line); background: var(--panel); padding: 1.25rem; display: flex; flex-direction: column; gap: 0.6rem; }
+.card h3 { font-stretch: 80%; font-weight: 750; font-size: 1.2rem; text-transform: uppercase; }
+.card p { color: var(--muted); flex: 1; }
+
+/* footer */
+footer { background: var(--band); color: var(--band-fg); padding-block: 3rem; }
+footer .wrap { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 2rem 3rem; }
+footer .big { font-family: var(--font-display); font-stretch: 68%; font-weight: 850; font-size: clamp(1.8rem, 5vw, 3rem); text-transform: uppercase; line-height: 1; }
+footer .big span { color: var(--accent); }
+footer p { color: var(--band-muted); max-width: 36em; margin-top: 0.75rem; }
+footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+footer a { color: var(--band-fg); }
+footer a:hover { color: var(--accent); }
+
+@media (max-width: 860px) {
+  .hero .wrap, .two, footer .wrap, .sec-head { grid-template-columns: minmax(0, 1fr); }
+  .steps { grid-template-columns: minmax(0, 1fr); }
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .row { grid-template-columns: minmax(0, 1fr); }
+  .row .tag { text-align: left; }
+  section { padding-block: 3rem; }
+}
+@media (max-width: 520px) {
+  .cards { grid-template-columns: minmax(0, 1fr); }
+  .tb-row { grid-template-columns: 6.5rem minmax(0, 1fr); }
+  .details th { width: 7.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn, .car-slide { transition: none; }
+  .btn:hover { transform: none; }
+}
+</style>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="brandmark">NC TRIAD <span>NSBE JR.</span></div>
+    <nav class="mono" aria-label="Page sections">
+      <a href="#about">About</a>
+      <a href="#programs">Programs</a>
+      <a href="#events">Events</a>
+      <a href="#members">Members</a>
+      <a href="#join">Join</a>
+      <a href="#chapter">Chapter details</a>
+      <a href="#involved">Get involved</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow mono">National Society of Black Engineers · Pre-Collegiate Initiative</p>
+        <h1>NC Triad <em>NSBE&nbsp;Jr.</em></h1>
+        <p class="lede">A local chapter where students from Greensboro, Winston-Salem, High Point and the surrounding Triad build, compete, learn from working engineers and see themselves in STEM careers.</p>
+        <div class="cta-row">
+          <a class="btn" href="#join">How to join</a>
+          <a class="btn ghost" href="#about">What NSBE Jr. is</a>
+        </div>
+      </div>
+
+      <div class="titleblock">
+        <svg viewBox="0 0 320 250" role="img" aria-label="Sketch of the three Triad cities connected as a triangle: Winston-Salem, Greensboro and High Point">
+          <line class="tick" x1="0" y1="225" x2="320" y2="225"/>
+          <line class="tick" x1="40" y1="220" x2="40" y2="230"/>
+          <line class="tick" x1="160" y1="220" x2="160" y2="230"/>
+          <line class="tick" x1="280" y1="220" x2="280" y2="230"/>
+          <polygon class="edge" points="55,85 262,62 175,185"/>
+          <circle class="node" cx="55" cy="85" r="7"/>
+          <circle class="node" cx="262" cy="62" r="7"/>
+          <circle class="node" cx="175" cy="185" r="7"/>
+          <text class="lbl" x="24" y="62">WINSTON-SALEM</text>
+          <text class="lbl" x="208" y="38">GREENSBORO</text>
+          <text class="lbl" x="112" y="212">HIGH POINT</text>
+          <text class="lbl-sub" x="12" y="244">THE TRIAD, NORTH CAROLINA</text>
+        </svg>
+        <dl class="tb-list">
+          <div class="tb-row"><dt class="mono">Program</dt><dd>NSBE Jr. chapter</dd></div>
+          <div class="tb-row"><dt class="mono">Pathway</dt><dd>Pre-College Initiative, grades K–12</dd></div>
+          <div class="tb-row"><dt class="mono">Membership</dt><dd>Grades 6–12, $5 national dues per year</dd></div>
+          <div class="tb-row"><dt class="mono">Year</dt><dd>August 1 to July 31</dd></div>
+          <div class="tb-row"><dt class="mono">Parent body</dt><dd>NSBE, founded 1975</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-label mono">About NSBE Jr.</p>
+        <h2>Part of the largest student-led Black engineering community</h2>
+      </div>
+      <div class="two">
+        <div class="statement">
+          <h3>Our mission</h3>
+          <p>NSBE exists to grow the number of Black engineers who are culturally responsible, strong in the classroom, successful in their careers and a positive force in their communities. NSBE Jr. is where that work starts for students in school today.</p>
+        </div>
+        <div class="statement">
+          <h3>Our vision</h3>
+          <p>A world where engineering is a familiar word in homes and communities of color, and every Black student can picture themselves as an engineer.</p>
+        </div>
+      </div>
+      <div class="facts">
+        <div><b>1975</b><span>NSBE founded</span></div>
+        <div><b>700+</b><span>chapters worldwide</span></div>
+        <div><b>24,000+</b><span>members</span></div>
+        <div><b>K–12</b><span>Pre-College Initiative</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="programs" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-label mono">What members do</p>
+        <h2>Hands-on STEM, from the first meeting to graduation</h2>
+      </div>
+      <div class="rows">
+        <div class="row">
+          <h3>Chapter meetings</h3>
+          <p>Projects, guest speakers and leadership practice. Students hold chapter offices such as president, vice president, secretary, programs chair and treasurer.</p>
+          <p class="tag mono">Year-round</p>
+        </div>
+        <div class="row">
+          <h3>Competitions</h3>
+          <p>NSBE's pre-collegiate competitions, including robotics, give students a team, a deadline and a technical problem to solve.</p>
+          <p class="tag mono">Grades 9–12 for VEX</p>
+        </div>
+        <div class="row">
+          <h3>Mentoring</h3>
+          <p>Collegiate and professional NSBE members volunteer as mentors and speakers, so students meet people who already work in the field.</p>
+          <p class="tag mono">All members</p>
+        </div>
+        <div class="row">
+          <h3>Scholarships</h3>
+          <p>NSBE and its partners award scholarships to members, and NSBE Jr. members can apply as they approach college.</p>
+          <p class="tag mono">Grades 9–12</p>
+        </div>
+        <div class="row">
+          <h3>NSBE SEEK</h3>
+          <p>A free, three-week Summer Engineering Experience for Kids, run by NSBE for younger students who are curious about engineering.</p>
+          <p class="tag mono">Grades 3–5</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="events" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-label mono">Past events</p>
+        <h2>Recent events, in photos</h2>
+      </div>
+
+      <article class="event">
+        <div class="ev-head">
+          <p class="ev-date"><b>12</b><span class="mono"><time datetime="2026-09-12">Sept<br>2026</time></span></p>
+          <div class="ev-title">
+            <p class="past mono">Past event</p>
+            <h3>NSBE Experience STEM Expo</h3>
+            <p class="ev-desc">An afternoon STEM expo presented by NC STEM Squad at NC State University's Hunt Library in Raleigh. The theme ran from Build, Code and Launch to Dream, Design and Discover, and students got close to a working robot.</p>
+            <dl class="ev-facts">
+              <div><dt class="mono">When</dt><dd>Saturday, Sept 12, 2026, 12:00 to 3:00 PM</dd></div>
+              <div><dt class="mono">Where</dt><dd>Hunt Library, NC State University, Raleigh, NC</dd></div>
+              <div><dt class="mono">Presented by</dt><dd>NC STEM Squad</dd></div>
+            </dl>
+          </div>
+        </div>
+        <div class="carousel" role="region" aria-roledescription="carousel" aria-label="NSBE Experience STEM Expo photos">
+          <div class="car-view">
+            <div class="car-slides">
+<figure class="car-slide is-active">
+            <button class="zoom" type="button" aria-label="Enlarge the STEM Expo flyer"><img src="img/expo-flyer.jpg" width="1206" height="1198" loading="lazy" alt="Save the date flyer for the NSBE Experience STEM Expo on September 12, 2026, 12 to 3 PM at NC State University Hunt Library in Raleigh, with illustrated students working on robots and watching a rocket launch."></button>
+            <figcaption>The save-the-date flyer.</figcaption>
+          </figure>
+<figure class="car-slide">
+            <button class="zoom" type="button" aria-label="Enlarge the group photo"><img src="img/expo-group.jpg" width="1050" height="1400" loading="lazy" alt="Five students and a young woman in safety glasses stand in a row, smiling, in a bright library lobby with name tags on."></button>
+            <figcaption>Students and a volunteer at the expo.</figcaption>
+          </figure>
+<figure class="car-slide">
+            <button class="zoom" type="button" aria-label="Enlarge the robot photo"><img src="img/expo-robot.jpg" width="1050" height="1400" loading="lazy" alt="Students in safety glasses gather around a clear-framed robot with a pile of yellow game balls on the carpet beside it."></button>
+            <figcaption>Students in safety glasses look over a robot and its game balls.</figcaption>
+          </figure>
+            </div>
+            <button class="car-btn car-prev" type="button" aria-label="Previous photo">&larr;</button>
+            <button class="car-btn car-next" type="button" aria-label="Next photo">&rarr;</button>
+            <span class="car-count mono" aria-hidden="true"></span>
+          </div>
+          <div class="car-thumbs"></div>
+        </div>
+      </article>
+
+      <article class="event">
+        <div class="ev-head">
+          <p class="ev-date"><b>18</b><span class="mono"><time datetime="2026-08-18">Aug<br>2026</time></span></p>
+          <div class="ev-title">
+            <p class="past mono">Past event</p>
+            <h3>Mission Blast Off</h3>
+            <p class="ev-desc">A hybrid back-to-school mixer that introduced the chapter to Triad families, with an in-person STEM meet-up in Winston-Salem followed by a virtual connect. Its tagline was "On Mission to Excel."</p>
+            <dl class="ev-facts">
+              <div><dt class="mono">When</dt><dd>Tuesday, Aug 18, 2026. In person at 6:00 PM, virtual at 7:00 PM</dd></div>
+              <div><dt class="mono">Where</dt><dd>Winston-Salem, NC, and online</dd></div>
+              <div><dt class="mono">Guest speaker</dt><dd>Kaylin Borders, PhD graduate student, NASA research</dd></div>
+              <div><dt class="mono">Presented by</dt><dd>The Twenty Inc and United Shades of STEM Inc, with RTP NSBE Jr</dd></div>
+            </dl>
+          </div>
+        </div>
+        <div class="carousel" role="region" aria-roledescription="carousel" aria-label="Mission Blast Off photos">
+          <div class="car-view">
+            <div class="car-slides">
+<figure class="car-slide is-active">
+            <button class="zoom" type="button" aria-label="Enlarge the Mission Blast Off flyer"><img src="img/mission-flyer.jpg" width="1069" height="1400" loading="lazy" alt="Flyer for Mission Blast Off, a hybrid back-to-school mixer on Tuesday, August 18, 2026, introducing NC Triad Technology NSBE Jr, with a rocket launch photo and guest speaker Kaylin Borders."></button>
+            <figcaption>The Mission Blast Off flyer.</figcaption>
+          </figure>
+<figure class="car-slide">
+            <button class="zoom" type="button" aria-label="Enlarge the small engine photo"><img src="img/mission-hands-on.jpg" width="1050" height="1400" loading="lazy" alt="A volunteer shows four young students a small engine and its parts on a table with tools and a laptop."></button>
+            <figcaption>A volunteer walks young students through a small engine and its parts.</figcaption>
+          </figure>
+<figure class="car-slide">
+            <button class="zoom" type="button" aria-label="Enlarge the meeting room photo"><img src="img/mission-room.jpg" width="1400" height="1050" loading="lazy" alt="Students, parents and guests seated around tables in a meeting room, with the virtual session shown on a wall screen."></button>
+            <figcaption>Families and students in the room, with the virtual session on screen.</figcaption>
+          </figure>
+<figure class="car-slide">
+            <button class="zoom" type="button" aria-label="Enlarge the photo of a volunteer speaking to the group"><img src="img/mission-talk.jpg" width="1400" height="1050" loading="lazy" alt="A volunteer in a blue patterned shirt speaks to students and parents seated on an outdoor terrace, many holding printed handouts."></button>
+            <figcaption>A volunteer speaks to students and parents, who follow along on handouts.</figcaption>
+          </figure>
+<figure class="car-slide">
+            <button class="zoom" type="button" aria-label="Enlarge the photo of a conversation at the bar counter"><img src="img/mission-chat.jpg" width="1050" height="1400" loading="lazy" alt="A volunteer in a blue patterned shirt talks with a guest in a black cap and a young woman leaning on a bar counter with a laptop."></button>
+            <figcaption>A volunteer in conversation with a guest and a student.</figcaption>
+          </figure>
+<figure class="car-slide">
+            <button class="zoom" type="button" aria-label="Enlarge the photo of families in the stands"><img src="img/mission-stands.jpg" width="1400" height="1050" loading="lazy" alt="Two adults and two students sit behind a metal railing in blue stadium seats, with a food concession and Coca-Cola sign behind them."></button>
+            <figcaption>Families and students in the stands.</figcaption>
+          </figure>
+            </div>
+            <button class="car-btn car-prev" type="button" aria-label="Previous photo">&larr;</button>
+            <button class="car-btn car-next" type="button" aria-label="Next photo">&rarr;</button>
+            <span class="car-count mono" aria-hidden="true"></span>
+          </div>
+          <div class="car-thumbs"></div>
+        </div>
+      </article>
+
+      <p class="note">Both flyers point to <a href="https://usos.eventbrite.com" target="_blank" rel="noopener">usos.eventbrite.com</a> for details and registration.</p>
+    </div>
+  </section>
+
+  <section id="members" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-label mono">Members</p>
+        <h2>Meet our members</h2>
+      </div>
+      <div class="carousel car-people" role="region" aria-roledescription="carousel" aria-label="Chapter members">
+        <div class="car-top">
+          <div class="car-thumbs"></div>
+          <div class="car-nav">
+            <button class="car-btn car-prev" type="button" aria-label="Previous member">&larr;</button>
+            <span class="car-count mono" aria-live="polite"></span>
+            <button class="car-btn car-next" type="button" aria-label="Next member">&rarr;</button>
+          </div>
+        </div>
+        <div class="car-view">
+          <div class="car-slides">
+        <article class="member car-slide is-active" data-thumb="img/member-camren-faucette.jpg" data-label="Camren" data-sub="Chapter President">
+          <img class="m-photo" src="img/member-camren-faucette.jpg" width="1000" height="1243" loading="lazy" alt="Portrait of Camren Faucette, smiling, in a black tuxedo and bow tie against a blue backdrop.">
+          <div class="m-body">
+            <p class="m-role mono">Chapter President</p>
+            <h3>Camren Faucette</h3>
+            <dl class="ev-facts">
+              <div><dt class="mono">Grade</dt><dd>Senior</dd></div>
+              <div><dt class="mono">Programs</dt><dd>UPCEE Upward Bound, FBLA</dd></div>
+              <div><dt class="mono">Sport</dt><dd>Varsity track and field</dd></div>
+              <div><dt class="mono">Goal</dt><dd>A degree in engineering</dd></div>
+            </dl>
+            <div class="m-about">
+              <p>Hello! My name is Camren, and I am currently a senior in high school. I am a motivated and ambitious student who is passionate about education, leadership, personal growth, and making a positive impact in my community.</p>
+              <p>I have a strong interest in engineering and aspire to pursue a career in the engineering field. I enjoy learning how things work, exploring new ideas, and discovering ways to use creativity, innovation, and problem-solving to make a difference. My goal is to further my education, develop my skills, and one day become a successful engineer.</p>
+              <p>Throughout my high school journey, I have worked to become a well-rounded student by challenging myself academically, participating in leadership opportunities, and staying actively involved in extracurricular activities. I currently serve as Chapter President of the National Society of Black Engineers (NSBE Jr.), where I support chapter leadership, coordinate STEM-related activities, and encourage academic achievement and involvement in engineering opportunities.</p>
+              <p>I am also a participant in the UPCEE Upward Bound Program, where I continue to strengthen my academic skills, develop personally, and prepare for college. Through my involvement in Future Business Leaders of America (FBLA), I have gained valuable experience in business, financial literacy, communication, and leadership.</p>
+              <p>Outside the classroom, I am a dedicated varsity track and field student-athlete. Athletics have taught me the importance of discipline, perseverance, teamwork, and maintaining a strong work ethic. I also proudly serve as an usher at Galilee Missionary Baptist Church, where I have the opportunity to serve others.</p>
+              <p>As I prepare for the next chapter of my life, I look forward to pursuing a degree in engineering, embracing new opportunities, and continuing to grow as a student, leader, and young man.</p>
+            </div>
+          </div>
+        </article>
+        <article class="member car-slide" data-thumb="img/member-jaden-fuller.jpg" data-label="Jaden" data-sub="Vice President">
+          <img class="m-photo" src="img/member-jaden-fuller.jpg" width="1000" height="1250" loading="lazy" alt="Portrait of Jaden Fuller, smiling, in a black tuxedo with a bow tie and white boutonniere, standing on brick steps.">
+          <div class="m-body">
+            <p class="m-role mono">Vice President</p>
+            <h3>Jaden Fuller</h3>
+            <dl class="ev-facts">
+              <div><dt class="mono">Grade</dt><dd>Junior</dd></div>
+              <div><dt class="mono">Programs</dt><dd>UPCEE Upward Bound, Crosby Scholars</dd></div>
+              <div><dt class="mono">Sports</dt><dd>Varsity football and basketball</dd></div>
+              <div><dt class="mono">Recognition</dt><dd>Mr. Top Teen of America Area 4, 2023</dd></div>
+            </dl>
+            <div class="m-about">
+              <p>Hello! My name is Jaden, and I am currently a junior in high school. I am a dedicated student, student-athlete, and young leader who believes in the importance of education, service, leadership, and making a positive impact in my community.</p>
+              <p>Throughout my high school journey, I have taken pride in challenging myself academically, staying involved in extracurricular activities, and finding opportunities to serve others. I am honored to have been recognized as Mr. Top Teen of America Area 4 in 2023 and to continue serving through various leadership and community initiatives.</p>
+              <p>I currently serve as Vice President of the National Society of Black Engineers (NSBE Jr.) and participate in the UPCEE Upward Bound Program. I am also involved with Crosby Scholars, the Top Teen of America Community Beautification Committee, and various service projects. In addition, I serve on the Usher Board at Galilee Missionary Baptist Church.</p>
+              <p>As a varsity football and basketball student-athlete and Honor Roll student, I understand the importance of discipline, teamwork, commitment, and perseverance. Whether in the classroom, on the field, on the court, or in my community, I strive to represent myself with character, integrity, and determination.</p>
+              <p>My goal is to continue growing as a student, leader, athlete, and young man while inspiring others, giving back to my community, and preparing for a successful future. I believe that leadership is not just about the position you hold, but about the positive difference you make in the lives of others.</p>
+              <p>Thank you for taking the time to learn more about me and my journey!</p>
+            </div>
+          </div>
+        </article>
+        <article class="member car-slide" data-thumb="img/member-kekeli-hodin.jpg" data-label="Kekeli" data-sub="Program Chair">
+          <img class="m-photo" src="img/member-kekeli-hodin.jpg" width="999" height="1250" loading="lazy" alt="Portrait of Kekeli Hodin, smiling, in a black blazer and gold necklace against a gray backdrop.">
+          <div class="m-body">
+            <p class="m-role mono">Program Chair</p>
+            <h3>Kekeli Hodin</h3>
+            <dl class="ev-facts">
+              <div><dt class="mono">Grade</dt><dd>11th grade</dd></div>
+              <div><dt class="mono">Involved in</dt><dd>FCCLA, HOSA, American Red Cross, Crosby Scholars</dd></div>
+              <div><dt class="mono">Sport</dt><dd>Women's wrestling, All-Conference</dd></div>
+              <div><dt class="mono">Interests</dt><dd>Leadership, community service, healthcare</dd></div>
+            </dl>
+            <div class="m-about">
+              <p>Hello! My name is Kekeli Hodin, and I am an 11th-grade student at Simon G. Atkins High School. I am a dedicated and driven student who believes in the importance of education, leadership, community involvement, and personal growth.</p>
+              <p>Throughout my high school journey, I have remained actively involved in organizations that allow me to develop leadership skills, explore my interests, and make a difference in the lives of others. I have been an active member of Family, Career and Community Leaders of America (FCCLA) for three years and am also involved in HOSA, the American Red Cross, and the Crosby Scholars Program. Additionally, I proudly serve as an IGYSP Ambassador, where I have opportunities to grow as a leader and positively influence my community.</p>
+              <p>Outside the classroom, I am a student-athlete on the Atkins Women’s Wrestling Team. Through hard work, dedication, and perseverance, I earned All-Conference honors last year. Wrestling has taught me the value of discipline, resilience, confidence, and pushing myself beyond my limits.</p>
+              <p>I am passionate about leadership, community service, and healthcare. I enjoy opportunities that allow me to learn, serve others, and explore ways to make a meaningful difference. As I continue my educational journey, I look forward to expanding my knowledge, developing my skills, and pursuing opportunities that align with my interests and future aspirations.</p>
+            </div>
+          </div>
+        </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="join" class="join">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-label mono">Join</p>
+        <h2>Three steps to become an NSBE Jr. member</h2>
+      </div>
+      <ol class="steps">
+        <li>
+          <h3>Create your NSBE account</h3>
+          <p>Register and pay the national NSBE Jr. dues of $5 per year in the MyNSBE portal. <a href="https://mynsbe.nsbe.org/s/joinprocess" target="_blank" rel="noopener">Open the join page</a>.</p>
+        </li>
+        <li>
+          <h3>Connect with our chapter</h3>
+          <p>Tell our advisor you have joined, ask about chapter dues if there are any, and get the meeting schedule. Contact details are in the chapter section below.</p>
+        </li>
+        <li>
+          <h3>Come to a meeting</h3>
+          <p>Bring a friend, meet the officers and pick a project. Parents and guardians are welcome to ask questions and stay informed.</p>
+        </li>
+      </ol>
+      <p class="note">Memberships run from August 1 to July 31. NSBE opens renewals on May 1 each year, and renewing then gives the longest benefit period.</p>
+    </div>
+  </section>
+
+  <section id="chapter">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-label mono">Chapter details</p>
+        <h2>Where, when and who to ask</h2>
+      </div>
+      <div class="table-scroll">
+        <table class="details">
+          <tbody>
+            <tr><th scope="row">Meeting schedule</th><td><span class="tbc">To be added</span></td></tr>
+            <tr><th scope="row">Meeting location</th><td><span class="tbc">To be added</span></td></tr>
+            <tr><th scope="row">Chapter advisor</th><td><span class="tbc">To be added</span></td></tr>
+            <tr><th scope="row">Chapter officers</th><td>Camren Faucette, President. Jaden Fuller, Vice President. Kekeli Hodin, Program Chair.</td></tr>
+            <tr><th scope="row">Chapter dues</th><td><span class="tbc">To be added</span></td></tr>
+            <tr><th scope="row">Contact email</th><td><span class="tbc">To be added</span></td></tr>
+            <tr><th scope="row">Social media</th><td><span class="tbc">To be added</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="involved" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-label mono">Get involved</p>
+        <h2>There is a seat for every kind of supporter</h2>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <h3>Parents and guardians</h3>
+          <p>Get updates on chapter activities, scholarships and opportunities for your student, and help at events.</p>
+        </div>
+        <div class="card">
+          <h3>Mentors and speakers</h3>
+          <p>Engineers and STEM professionals, and college students in NSBE, can visit meetings and share their path.</p>
+        </div>
+        <div class="card">
+          <h3>Advisors</h3>
+          <p>Teachers and community leaders can organize a chapter. NSBE requires at least five paid members and a slate of student officers.</p>
+          <a href="https://nsbe.org/pci/pci-advisor/" target="_blank" rel="noopener">NSBE Jr. advisor information</a>
+        </div>
+        <div class="card">
+          <h3>Sponsors and donors</h3>
+          <p>Local organizations can support chapter costs, competitions and student travel.</p>
+          <a href="https://nsbe.org/donate/" target="_blank" rel="noopener">Donate to NSBE</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="big">NC Triad <span>NSBE Jr.</span></div>
+      <p>A NSBE Jr. chapter serving students in the North Carolina Triad. Black Excellence Engineered.</p>
+    </div>
+    <ul>
+      <li><a href="https://nsbe.org/about/" target="_blank" rel="noopener">About NSBE</a></li>
+      <li><a href="https://nsbe.org/pci/" target="_blank" rel="noopener">NSBE Jr. membership overview</a></li>
+      <li><a href="https://seek.nsbe.org" target="_blank" rel="noopener">NSBE SEEK summer program</a></li>
+      <li><a href="https://nsbe.org/scholarships/" target="_blank" rel="noopener">NSBE scholarships</a></li>
+    </ul>
+  </div>
+</footer>
+
+<dialog id="viewer" aria-label="Enlarged image">
+  <img id="viewer-img" alt="">
+  <div class="viewer-bar">
+    <p id="viewer-cap"></p>
+    <button id="viewer-close" type="button">Close</button>
+  </div>
+</dialog>
+<script>
+(function () {
+  var d = document.getElementById("viewer");
+  if (!d || !d.showModal) return;
+  var img = document.getElementById("viewer-img");
+  var cap = document.getElementById("viewer-cap");
+  document.querySelectorAll(".zoom").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var i = b.querySelector("img");
+      var f = b.closest("figure").querySelector("figcaption");
+      img.src = i.currentSrc || i.src;
+      img.alt = i.alt;
+      cap.textContent = f ? f.textContent : "";
+      try { d.showModal(); } catch (e) {}
+    });
+  });
+  d.addEventListener("click", function (e) { if (e.target === d) d.close(); });
+  document.getElementById("viewer-close").addEventListener("click", function () { d.close(); });
+})();
+
+(function () {
+  var viewer = document.getElementById("viewer");
+  document.querySelectorAll(".carousel").forEach(function (root) {
+    var slides = [].slice.call(root.querySelectorAll(".car-slide"));
+    var n = slides.length, i = 0, thumbs = [];
+    var box = root.querySelector(".car-thumbs");
+    var count = root.querySelector(".car-count");
+    var people = root.classList.contains("car-people");
+    slides.forEach(function (s, k) {
+      s.setAttribute("role", "group");
+      s.setAttribute("aria-roledescription", "slide");
+      s.setAttribute("aria-label", (k + 1) + " of " + n);
+      var src, label, sub = "";
+      if (people) { src = s.getAttribute("data-thumb"); label = s.getAttribute("data-label"); sub = s.getAttribute("data-sub"); }
+      else { src = s.querySelector("img").getAttribute("src"); var fc = s.querySelector("figcaption"); label = fc ? fc.textContent : "Photo " + (k + 1); }
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "thumb";
+      var ti = document.createElement("img"); ti.src = src; ti.alt = ""; ti.loading = "lazy"; b.appendChild(ti);
+      if (people) {
+        var t = document.createElement("span");
+        var a1 = document.createElement("span"); a1.className = "t-name"; a1.textContent = label;
+        var a2 = document.createElement("span"); a2.className = "t-sub"; a2.textContent = sub;
+        t.appendChild(a1); t.appendChild(a2); b.appendChild(t);
+        b.setAttribute("aria-label", "Show " + label + ", " + sub);
+      } else {
+        b.setAttribute("aria-label", "Show photo " + (k + 1) + ": " + label);
+      }
+      b.addEventListener("click", function () { show(k); });
+      box.appendChild(b); thumbs.push(b);
+    });
+    function show(k) {
+      i = (k + n) % n;
+      slides.forEach(function (s, j) { s.classList.toggle("is-active", j === i); });
+      thumbs.forEach(function (t, j) { if (j === i) t.setAttribute("aria-current", "true"); else t.removeAttribute("aria-current"); });
+      if (count) count.textContent = (i + 1) + " / " + n;
+      var t = thumbs[i];
+      if (box.scrollWidth > box.clientWidth) box.scrollLeft = t.offsetLeft - (box.clientWidth - t.offsetWidth) / 2;
+    }
+    var pv = root.querySelector(".car-prev"), nx = root.querySelector(".car-next");
+    if (pv) pv.addEventListener("click", function () { show(i - 1); });
+    if (nx) nx.addEventListener("click", function () { show(i + 1); });
+    root.addEventListener("keydown", function (e) {
+      if (viewer && viewer.open) return;
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.key === "ArrowLeft") { e.preventDefault(); show(i - 1); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); show(i + 1); }
+    });
+    var tx = 0, ty = 0;
+    root.addEventListener("touchstart", function (e) { var t = e.changedTouches[0]; tx = t.clientX; ty = t.clientY; }, { passive: true });
+    root.addEventListener("touchend", function (e) {
+      var t = e.changedTouches[0], dx = t.clientX - tx, dy = t.clientY - ty;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) show(dx < 0 ? i + 1 : i - 1);
+    }, { passive: true });
+    show(0);
+  });
+})();
+</script>
